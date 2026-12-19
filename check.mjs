@@ -1,0 +1,33 @@
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+process.chdir(fileURLToPath(new URL('.',import.meta.url)));
+const allowed=readFileSync('.gitignore','utf8').split('\n').filter(s=>s.startsWith('!/docs/')&&s.length>7).map(s=>s.slice(7)).sort();
+assert.deepEqual(readdirSync('docs').sort(),allowed);
+const hash=createHash('sha256');
+for(const f of allowed){
+ const raw=readFileSync('docs/'+f);
+ if(!/\.(ttf|woff2|png)$/.test(f))assert(!/file:\/\/|[A-Z]:[\\/]Users[\\/]|(?:github_pat_|ghp_)[A-Za-z0-9_]{20,}|\.pdf\b/i.test(raw.toString()),f);
+ if(f.endsWith('.js'))execFileSync(process.execPath,['--check','docs/'+f]);
+ if(f!=='sw.js')hash.update(f).update(raw);
+}
+const read=f=>readFileSync('docs/'+f,'utf8');
+const dataset=JSON.parse(read('atlas.json'));
+const keys=new Set('source year title author school degree studio award url id uid main level kind words codes evidence x y pc subtags cover read readR readG readP readAll'.split(' '));
+assert.deepEqual(Object.keys(dataset).sort(),'themes sources pca review controls checks hold audit branches branchStats rows'.split(' ').sort());
+const ids=new Set();
+for(const r of dataset.rows){
+ assert(/^N\d+$/.test(r.id)&&Object.hasOwn(dataset.sources,r.source));
+ assert(Object.keys(r).every(k=>keys.has(k))&&!ids.has(r.uid));
+ ids.add(r.uid);
+}
+const m=JSON.parse(read('manifest.webmanifest'));
+assert(m.start_url==='./'&&m.scope==='./');
+const sw=read('sw.js'),ver=hash.digest('hex').slice(0,14);
+const next=sw.replace(/diploma-atlas-[a-f0-9]{14}/,'diploma-atlas-'+ver);
+assert(next.includes('diploma-atlas-'+ver));
+if(process.argv.includes('--update'))writeFileSync('docs/sw.js',next);
+else assert.equal(sw,next,'Run node check.mjs --update');
+console.log(ids.size,'records,',new Set(dataset.rows.map(r=>r.id)).size,'works, cache',ver);
