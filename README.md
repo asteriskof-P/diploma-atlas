@@ -1,6 +1,8 @@
 # Diploma Atlas · 졸업설계 담론 지도
 
-[지도 열기](https://asteriskof-p.github.io/diploma-atlas/) · [작품 색인](https://asteriskof-p.github.io/diploma-atlas/?view=list) · [이용 안내](https://asteriskof-p.github.io/diploma-atlas/guide.html)
+현재 개발은 [새 GitHub 저장소](https://github.com/diploma-atlas/diploma-atlas.github.io)에서 진행합니다. 이 저장소는 기존 버전을 보관하고 redirect 브랜치에서 예전 링크를 새 사이트로 연결합니다.
+
+[지도 열기](https://diploma-atlas.github.io/) · [작품 색인](https://diploma-atlas.github.io/?view=list) · [이용 안내](https://diploma-atlas.github.io/guide.html)
 
 2021–2026년 다섯 기관의 건축 졸업설계 3,882편을 검색하고, 설명문에 나타나는 담론을 평면과 입체 지도, 시간 단면과 관계망으로 비교합니다.
 
@@ -10,9 +12,9 @@
 
 기관별 선정 방식, 설명문 길이, 연도별 공개량에 차이가 있습니다. 분류는 설명문에 나타나는 어휘를 기준으로 하며, 유사성만으로 실제 영향 관계를 알 수 없습니다. 작품과 이미지는 각 권리자에게 귀속됩니다.
 
-## 개발과 배포
+## 이전 버전 개발 기록
 
-GitHub Pages에서 main 브랜치의 docs 폴더를 그대로 배포합니다. 별도 의존성 설치 없이 정적 HTTP 서버로 docs를 열 수 있습니다. 예를 들어 Python 3 환경에서 다음 명령을 실행하세요.
+이전 버전은 main 브랜치의 docs 폴더에서 확인할 수 있습니다. 별도 의존성 설치 없이 정적 HTTP 서버로 docs를 열 수 있습니다. 예를 들어 Python 3 환경에서 다음 명령을 실행하세요.
 
     python -m http.server 8080 --bind 127.0.0.1 --directory docs
 
