@@ -1,0 +1,5 @@
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const key of await caches.keys())if(key.startsWith('diploma-atlas-'))await caches.delete(key);
+ await self.registration.unregister();
+})()));
